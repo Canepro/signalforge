@@ -42,7 +42,7 @@ jobs:
 
       - name: Checkout published ref
         if: ${{ steps.opt_in.outputs.enabled == 'true' }}
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
 
@@ -70,7 +70,7 @@ jobs:
 
       - name: Fetch deploy secrets from Infisical
         if: ${{ steps.opt_in.outputs.enabled == 'true' }}
-        uses: Infisical/secrets-action@v1.0.16
+        uses: Infisical/secrets-action@d2e351f16c6ca20d17c85e6c992e04bdeb64e87d # v1.0.18
         with:
           method: "oidc"
           identity-id: ${{ vars.INFISICAL_IDENTITY_ID }}
@@ -120,7 +120,7 @@ jobs:
 
       - name: Log in to Azure
         if: ${{ steps.opt_in.outputs.enabled == 'true' }}
-        uses: azure/login@v3
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
